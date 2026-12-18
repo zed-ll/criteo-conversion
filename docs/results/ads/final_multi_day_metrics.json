@@ -1,5 +1,5 @@
 {
-  "protocol": "retrospective time-rolling protocol: train=[d-21,d-1), valid=d-1, test=d. Hyperparameters fixed during the verification day; days 23-28 are the frozen consecutive test window. All values are offline metrics from real runs, never online ROI. Conversion labels are final 30-day-window outcomes; no extra label-maturity truncation was applied.",
+  "protocol": "retrospective label-complete rolling-origin protocol: train=[d-21,d-1) (20 days), valid=d-1, test=d. Training/validation labels are final 30-day-window outcomes and become fully observable only around d+29, so this is not an online prequential evaluation and must not be read as a day-d deployable model; no label-maturity truncation was applied. Day 22 is the non-frozen pipeline verification day; days 23-28 are the frozen consecutive test window. All values are offline metrics from real runs, never online ROI. conversion=1 means a conversion occurred within 30 days after the impression (not attribution to this impression); row-level metrics count repeated impressions of the same converting user. mean/std are descriptive across frozen days (std uses ddof=0), not a confidence interval.",
   "verification_day": 22,
   "frozen_test_days": [
     23,

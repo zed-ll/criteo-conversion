@@ -19,3 +19,13 @@ def test_time_features_are_available_from_timestamp() -> None:
     assert derived.loc[0, "day"] == 1
     assert derived.loc[0, "hour_of_day"] == 1
     assert derived.loc[0, "day_of_week"] == 1
+
+
+def test_integral_float_and_int_produce_same_token_and_bucket() -> None:
+    integer_frame = pd.DataFrame({"campaign": [7], "cat1": [7]})
+    float_frame = pd.DataFrame({"campaign": [7.0], "cat1": [7.0]})
+
+    assert frame_to_tokens(integer_frame, ["campaign", "cat1"]) == frame_to_tokens(
+        float_frame, ["campaign", "cat1"]
+    )
+    assert stable_bucket("campaign", 7, 1024) == stable_bucket("campaign", 7.0, 1024)

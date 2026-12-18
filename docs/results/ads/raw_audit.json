@@ -4,8 +4,13 @@
   "max_rows": null,
   "is_full_scan": true,
   "expected_column_count": 22,
+  "distinct_campaigns_scanned": 675,
   "timestamp_monotonic_violations": 0,
   "malformed_timestamp_rows": 0,
+  "attribution_without_conversion": 0,
+  "conversion_timestamp_consistency_violations": 0,
+  "conversion_timestamp_invalid": 0,
+  "conversion_timestamp_before_impression": 0,
   "label_positive_counts": {
     "conversion": 806196,
     "attribution": 442424,
@@ -81,5 +86,7 @@
     "28": 22883,
     "29": 25252,
     "30": 23741
-  }
+  },
+  "passed": true,
+  "failures": []
 }

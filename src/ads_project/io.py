@@ -6,11 +6,13 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pandas as pd
-import pyarrow.parquet as pq
 
 
 def day_files(processed_dir: str | Path, days: list[int] | tuple[int, ...]) -> list[Path]:
-    """列出指定 day 分区中的全部 Parquet part，并按路径排序保证可复现顺序。"""
+    """列出指定 day 分区中的全部 Parquet part，并按路径排序保证可复现顺序。
+
+    每个请求的 day 都必须至少有一个 part；否则训练会悄悄少用一天的数据。
+    """
 
     root = Path(processed_dir)
     files: list[Path] = []
@@ -18,7 +20,10 @@ def day_files(processed_dir: str | Path, days: list[int] | tuple[int, ...]) -> l
         folder = root / f"day={int(day):02d}"
         if not folder.exists():
             raise FileNotFoundError(f"缺少日分区：{folder}")
-        files.extend(sorted(folder.glob("*.parquet")))
+        day_parts = sorted(folder.glob("*.parquet"))
+        if not day_parts:
+            raise FileNotFoundError(f"日分区没有 Parquet 文件：{folder}")
+        files.extend(day_parts)
     if not files:
         raise FileNotFoundError(f"没有找到 days={days} 的 Parquet 文件。")
     return files
@@ -35,6 +40,8 @@ def iter_day_frames(
     这个函数的目标是让 16.5M 行数据也能在有限 RAM 下训练。调用方不应把生成器
     转为 list。
     """
+
+    import pyarrow.parquet as pq
 
     for path in day_files(processed_dir, days):
         parquet = pq.ParquetFile(path)

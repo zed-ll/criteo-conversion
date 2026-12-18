@@ -8,6 +8,31 @@ import numpy as np
 import pandas as pd
 
 
+def canonical_feature_value(value: object) -> str:
+    """用统一格式把类别值转成 token/bucket 文本。
+
+    pandas 分块读取可能把同一类别列推断成 int64 或 float64；如果直接 ``str(value)``，
+    ``7`` 与 ``7.0`` 会落入不同 token/hash bucket，造成训练与服务不一致。这里把
+    整数型浮点规范成整数字符串，同时保持普通字符串和整数的原表示不变。
+    """
+
+    if value is None:
+        return "nan"
+    try:
+        if bool(pd.isna(value)):
+            return "nan"
+    except (TypeError, ValueError):
+        pass
+    if isinstance(value, (float, np.floating)):
+        number = float(value)
+        if number.is_integer():
+            return str(int(number))
+        return repr(number)
+    if isinstance(value, (int, np.integer)) and not isinstance(value, bool):
+        return str(int(value))
+    return str(value)
+
+
 def derive_time_features(frame: pd.DataFrame) -> pd.DataFrame:
     """从当前展示 timestamp 派生可在当前时刻知道的时间特征。
 
@@ -32,7 +57,10 @@ def frame_to_tokens(frame: pd.DataFrame, features: list[str]) -> list[list[str]]
     records: list[list[str]] = []
     for row in frame[features].itertuples(index=False, name=None):
         records.append(
-            [f"{feature}={value}" for feature, value in zip(features, row, strict=True)]
+            [
+                f"{feature}={canonical_feature_value(value)}"
+                for feature, value in zip(features, row, strict=True)
+            ]
         )
     return records
 
@@ -43,7 +71,7 @@ def stable_bucket(feature: str, value: object, num_buckets: int) -> int:
     Python 内置 hash 默认会随机化进程种子，不能用于需要复现的 embedding 索引。
     """
 
-    text = f"{feature}={value}".encode("utf-8")
+    text = f"{feature}={canonical_feature_value(value)}".encode("utf-8")
     digest = hashlib.blake2b(text, digest_size=8).digest()
     return int.from_bytes(digest, byteorder="little", signed=False) % num_buckets
 

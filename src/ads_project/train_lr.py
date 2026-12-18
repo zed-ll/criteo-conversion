@@ -108,11 +108,12 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=True)
 
     vectorizer = make_vectorizer(int(config["hashing_dim"]))
+    # partial_fit 每个 batch 只遍历一遍；训练轮数不由 SGDClassifier 的
+    # max_iter 控制，因此这里不再从配置读取一个无效的 max_iter。
     classifier = SGDClassifier(
         loss="log_loss",
         alpha=float(config["alpha"]),
         random_state=int(config["seed"]),
-        max_iter=int(config["max_iter"]),
         tol=None,
     )
     columns = features + [label]

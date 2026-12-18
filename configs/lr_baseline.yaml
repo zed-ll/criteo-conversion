@@ -2,11 +2,9 @@ seed: 42
 label: conversion
 hashing_dim: 1048576
 alpha: 0.00001
-max_iter: 1
 batch_rows: 100000
 calibration:
-  method: sigmoid
+  # 当前实现固定为 Platt scaling（在 validation 概率的 logit 上拟合逻辑回归）。
   max_rows: 1000000
 split:
   train_window_days: 21
-  valid_offset_days: 1

@@ -72,7 +72,18 @@ def payload_to_frame(request: ScoreRequest, allowed_features: list[str]) -> pd.D
     if request.timestamp is not None:
         time_frame = derive_time_features(pd.DataFrame({"timestamp": [request.timestamp]}))
         for key in ("hour_of_day", "day_of_week"):
-            supplied.setdefault(key, int(time_frame.iloc[0][key]))
+            derived = int(time_frame.iloc[0][key])
+            if key in supplied:
+                try:
+                    provided_number = float(supplied[key])
+                except (TypeError, ValueError) as error:
+                    raise ValueError(f"{key} 不是数值：{supplied[key]!r}") from error
+                if not provided_number.is_integer() or int(provided_number) != derived:
+                    raise ValueError(
+                        f"{key}={supplied[key]!r} 与 timestamp 派生值 {derived} 不一致"
+                    )
+            else:
+                supplied[key] = derived
     missing = set(allowed_features) - set(supplied)
     if missing:
         raise ValueError(f"请求缺少模型必需字段：{sorted(missing)}")

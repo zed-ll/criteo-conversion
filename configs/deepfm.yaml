@@ -10,8 +10,6 @@ batch_size: 4096
 epochs: 3
 max_train_rows: null
 max_valid_rows: 500000
-num_workers: 2
 mixed_precision: true
 split:
   train_window_days: 21
-  valid_offset_days: 1

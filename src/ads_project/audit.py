@@ -127,7 +127,7 @@ def audit_raw(config: dict, max_rows: int | None = None) -> dict:
             f"{conversion_timestamp_before_impression} 行"
         )
     return {
-        "raw_path": str(raw_path),
+        "raw_path": raw_path.as_posix(),
         "rows_scanned": rows,
         "max_rows": max_rows,
         "is_full_scan": max_rows is None,
