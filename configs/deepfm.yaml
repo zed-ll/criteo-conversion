@@ -1,0 +1,17 @@
+seed: 42
+label: conversion
+num_buckets: 1048576
+embedding_dim: 16
+hidden_dims: [256, 128]
+dropout: 0.15
+learning_rate: 0.001
+weight_decay: 0.00001
+batch_size: 4096
+epochs: 3
+max_train_rows: null
+max_valid_rows: 500000
+num_workers: 2
+mixed_precision: true
+split:
+  train_window_days: 21
+  valid_offset_days: 1

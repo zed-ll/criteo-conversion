@@ -1,0 +1,84 @@
+{
+  "model": "Hash-Embedding DeepFM",
+  "device": "cuda",
+  "split": {
+    "train_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "valid_day": 21,
+    "test_day": 22
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_rows": 10833756,
+      "train_logloss_proxy": 0.15776659800092405,
+      "valid_metrics": {
+        "rows": 500000,
+        "positive_rate": 0.050306,
+        "roc_auc": 0.8428145939916217,
+        "pr_auc": 0.28821193202522843,
+        "logloss": 0.15534845373939163,
+        "brier": 0.040980774763694904,
+        "ece_20": 0.004002839150709367
+      }
+    },
+    {
+      "epoch": 2,
+      "train_rows": 10833756,
+      "train_logloss_proxy": 0.15138597758054212,
+      "valid_metrics": {
+        "rows": 500000,
+        "positive_rate": 0.050306,
+        "roc_auc": 0.8426282156577569,
+        "pr_auc": 0.2895789273528739,
+        "logloss": 0.15559842578957087,
+        "brier": 0.04095436578375833,
+        "ece_20": 0.005002933243825949
+      }
+    },
+    {
+      "epoch": 3,
+      "train_rows": 10833756,
+      "train_logloss_proxy": 0.14960891100340246,
+      "valid_metrics": {
+        "rows": 500000,
+        "positive_rate": 0.050306,
+        "roc_auc": 0.8405781917132993,
+        "pr_auc": 0.2878228649191593,
+        "logloss": 0.15596499778482953,
+        "brier": 0.04101713009501724,
+        "ece_20": 0.00341791155600607
+      }
+    }
+  ],
+  "test_metrics_uncalibrated": {
+    "rows": 528347,
+    "positive_rate": 0.05047818952317322,
+    "roc_auc": 0.8435812673494449,
+    "pr_auc": 0.28656181298375055,
+    "logloss": 0.1555584677009003,
+    "brier": 0.04115970775876341,
+    "ece_20": 0.002401970497229973
+  },
+  "warning": "DeepFM 概率尚未单独校准；若用于 bidder，必须仅在 validation 上拟合校准器。"
+}

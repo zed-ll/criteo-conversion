@@ -1,0 +1,11 @@
+# 真实数据、模型、索引、日志均不入库。
+data/raw/
+data/processed/
+# artifacts 只忽略运行产物，保留目录说明 README.md
+artifacts/**
+!artifacts/README.md
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.env

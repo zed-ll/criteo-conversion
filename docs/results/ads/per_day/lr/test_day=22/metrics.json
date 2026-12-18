@@ -1,0 +1,49 @@
+{
+  "model": "HashingVectorizer + SGDClassifier(log_loss); LR-like baseline, not exact FTRL",
+  "split": {
+    "train_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "valid_day": 21,
+    "test_day": 22
+  },
+  "rows_trained": 10833756,
+  "valid_metrics_calibrated": {
+    "rows": 562085,
+    "positive_rate": 0.05005470702829643,
+    "roc_auc": 0.8340443141207813,
+    "pr_auc": 0.271616561182102,
+    "logloss": 0.1572474204555476,
+    "brier": 0.04129982563616315,
+    "ece_20": 0.0007361860699347933
+  },
+  "test_metrics_calibrated": {
+    "rows": 528347,
+    "positive_rate": 0.05047818952317322,
+    "roc_auc": 0.8345678704984563,
+    "pr_auc": 0.2716584957663393,
+    "logloss": 0.15812167409249753,
+    "brier": 0.04161882826072614,
+    "ece_20": 0.0009247177967624279
+  },
+  "warning": "test metrics are valid only if this test_day was not used for model selection."
+}

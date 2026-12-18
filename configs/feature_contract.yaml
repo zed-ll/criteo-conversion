@@ -1,0 +1,40 @@
+# 新增特征前先问：“在当前 impression 决策发生的那一秒，系统是否一定可知？”
+allowed_features:
+  - campaign
+  - cat1
+  - cat2
+  - cat3
+  - cat4
+  - cat5
+  - cat6
+  - cat7
+  - cat8
+  - cat9
+  - hour_of_day
+  - day_of_week
+labels:
+  conversion: conversion
+  attribution: attribution
+  click: click
+forbidden_features:
+  - uid
+  - conversion
+  - conversion_timestamp
+  - conversion_id
+  - attribution
+  - click
+  - click_pos
+  - click_nb
+  - cost
+  - cpo
+  - time_since_last_click
+evaluation_only:
+  - timestamp
+  - day
+  - cost
+  - cpo
+  - attribution
+  - click
+  - click_pos
+  - click_nb
+rule: "只允许展示发生前已知字段作为当前 impression 的输入。"

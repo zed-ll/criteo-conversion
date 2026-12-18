@@ -1,0 +1,52 @@
+# 官方页面明确数据按 CC BY-NC-SA 4.0 发布；使用前仍须自行阅读并接受许可。
+# 当前配置直接下载官方 HF 副本中的 criteo_attribution_dataset.tsv.gz；
+# 下载器仍保留对历史 ZIP 入口的安全解包兼容，但不会盲目 extractall。
+dataset_name: criteo_attribution_modeling_for_bidding
+# 2026-12-16 记录：官方页面给出的下载入口 go.criteo.net/criteo-research-attribution-dataset.zip
+# （http/https 均 404）已失效。改用 Criteo 官方 Hugging Face 组织
+# (huggingface.co/datasets/criteo/criteo-attribution-dataset) 发布的同一原始文件
+# criteo_attribution_dataset.tsv.gz（官方页面标注 623M 压缩）默认从官方 Hugging Face 源下载；
+# 如果主机无法直连 huggingface.co，可通过 --url 或 CRITEO_SOURCE_URL 使用同 revision 的镜像。
+# 下载后强制校验 raw_sha256，并通过 02_audit_data.sh 的 22 列 schema、标签与时间一致性审计。
+source_revision: "904188a63cbad78bee43cd26ff5ee4ac77903986"
+source_url: "https://huggingface.co/datasets/criteo/criteo-attribution-dataset/resolve/904188a63cbad78bee43cd26ff5ee4ac77903986/criteo_attribution_dataset.tsv.gz"
+archive_path: ""
+# 官方页面未发布 ZIP 哈希时保留空值；若官方日后公开，请填写后强制校验。
+archive_sha256: ""
+archive_member: criteo_attribution_dataset.tsv.gz
+raw_path: data/raw/criteo_attribution_dataset.tsv.gz
+# 2026-12-16 记录：官方 go.criteo.net 原始 TSV 无 header；而 Criteo 官方 HF 组织
+# 上传的同一文件带一行 22 列 header。审计/转换模块已支持 header=0 跳过首行。
+# 行数、标签计数与列序由审计验证。
+# 原始 TSV.GZ 的 SHA256；由服务器下载完成后回填并强制校验。
+raw_sha256: "94ac7a465564349bc7ba008602211d5990a3c53cc133abc0aadef61ea2391a98"
+processed_dir: data/processed
+delimiter: "\t"
+has_header: true
+chunksize: 250000
+seconds_per_day: 86400
+expected_columns:
+  - timestamp
+  - uid
+  - campaign
+  - conversion
+  - conversion_timestamp
+  - conversion_id
+  - attribution
+  - click
+  - click_pos
+  - click_nb
+  - cost
+  - cpo
+  - time_since_last_click
+  - cat1
+  - cat2
+  - cat3
+  - cat4
+  - cat5
+  - cat6
+  - cat7
+  - cat8
+  - cat9
+binary_columns: [conversion, attribution, click]
+official_landing_page: "https://ailab.criteo.com/criteo-attribution-modeling-bidding-dataset/"
